@@ -1,0 +1,319 @@
+/* ---------- Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- Page background ---------- */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 0;
+    overflow-x: hidden;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    background: linear-gradient(-45deg, #0b0424, #2a0a4a, #07294a, #3b064d);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---------- Floating currency symbols ---------- */
+.bubbles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -60px;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.18);
+    animation: rise 14s linear infinite;
+}
+
+.bubbles span:nth-child(1) { left: 8%; }
+.bubbles span:nth-child(2) { left: 22%; font-size: 3rem;   animation-delay: 4s; }
+.bubbles span:nth-child(3) { left: 38%; font-size: 1.5rem; animation-delay: 8s; }
+.bubbles span:nth-child(4) { left: 63%; font-size: 2.5rem; animation-delay: 2s; }
+.bubbles span:nth-child(5) { left: 78%; animation-delay: 6s; }
+.bubbles span:nth-child(6) { left: 91%; font-size: 3rem;   animation-delay: 10s; }
+
+@keyframes rise {
+    to { transform: translateY(-115vh) rotate(360deg); }
+}
+
+/* ---------- Main card ---------- */
+.container {
+    width: min(430px, 92%);
+    padding: 2.2rem;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(180, 0, 255, 0.25), 0 0 80px rgba(0, 150, 255, 0.15);
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(50px) scale(0.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.logo {
+    font-size: 2.4rem;
+    color: #ffd166;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+}
+
+h1 {
+    margin-top: 0.5rem;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #ff6ec7, #8c7bff, #00e5ff, #ff6ec7);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    margin: 0.3rem 0 1.5rem;
+    color: #b9aee6;
+    font-size: 0.9rem;
+}
+
+/* ---------- Amount ---------- */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #d5c9ff;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    height: 3.2rem;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #d86cff;
+    box-shadow: 0 0 18px rgba(216, 108, 255, 0.5);
+}
+
+button {
+    font-family: inherit;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid #00e5ff;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+/* ---------- Quick amount buttons ---------- */
+.quick {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+}
+
+.quick button {
+    flex: 1;
+    padding: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.quick button:hover {
+    background: rgba(255, 110, 199, 0.3);
+    transform: translateY(-3px);
+}
+
+/* ---------- Currency dropdowns ---------- */
+.dropdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+.dropdown label {
+    text-align: center;
+}
+
+.select-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 8rem;
+    height: 3.2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.select-container:hover {
+    border-color: #ff6ec7;
+    box-shadow: 0 0 15px rgba(255, 110, 199, 0.4);
+}
+
+.select-container img {
+    width: 30px;
+}
+
+select {
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+option {
+    color: black;
+    background: white;
+}
+
+.swap {
+    width: 3.2rem;
+    height: 3.2rem;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff3cac, #784ba0);
+}
+
+.swap:hover {
+    box-shadow: 0 0 20px #ff3cac;
+}
+
+/* ---------- Result box ---------- */
+.result {
+    min-height: 7rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    overflow-wrap: anywhere;
+}
+
+.msg {
+    color: #00e5ff;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.rate {
+    font-size: 0.9rem;
+}
+
+.date {
+    font-size: 0.75rem;
+    color: #b9aee6;
+}
+
+.success {
+    animation: pop 0.5s ease;
+}
+
+.error {
+    animation: shake 0.4s ease;
+    border-color: #ff6b6b;
+}
+
+.error .msg {
+    color: #ff9b9b;
+    font-size: 1rem;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.9); }
+    60%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* ---------- Main button ---------- */
+.convert {
+    width: 100%;
+    height: 3.4rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff3cac, #784ba0, #2b86c5, #ff3cac);
+    background-size: 200% auto;
+    animation: shine 4s linear infinite;
+}
+
+.convert:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(255, 60, 172, 0.7);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    .container       { padding: 1.4rem; }
+    h1               { font-size: 1.5rem; }
+    .select-container { width: 6.5rem; }
+}
+
+/* ---------- Less motion for users who prefer it ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
